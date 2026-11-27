@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="Raev Beats Studio – Musikproduktion vom ersten Beat bis zum fertigen Song.">
+  <title>Raev Beats Studio — Dein Studio. Dein Beat.</title>
+  <style>
+    :root {
+      --bg:#090b0a; --panel:#111512; --panel2:#171d19; --line:#29332c;
+      --text:#f2f5f1; --muted:#a4afa6; --acid:#c6ff4d; --acid2:#a7df35;
+      --max:1160px; --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,11,10,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 0 12px #c6ff4d22)}
+    .brand img{display:block;width:42px;height:42px;object-fit:contain}
+    .hero-shot{display:block;width:100%;height:330px;object-fit:contain;object-position:center;background:#080b09;border:1px solid #3b473d;border-radius:13px}
+    .shot{align-items:stretch;justify-content:flex-start;text-align:left;overflow:hidden;border-style:solid;padding:12px;gap:8px}
+    .shot img{display:block;width:100%;height:auto;max-height:360px;min-height:180px;object-fit:contain;object-position:center;background:#080b09;border:1px solid #29372d;border-radius:10px}
+    .shot strong,.shot span{text-align:left;padding:0 5px}
+    .shot .placeholder-tag{align-self:flex-start}
+    .proof-image{width:100%;max-height:310px;object-fit:contain;display:block;background:#080b09;border:1px solid #29372d;border-radius:10px}
+    .proof-gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .proof-card{padding:14px;border:1px solid var(--line);border-radius:15px;background:#111612}
+    .proof-card h3{font-size:14px;margin:0 0 10px;color:var(--acid)}
+    .proof-card img{width:100%;height:230px;object-fit:contain;background:#080b09;border-radius:9px;border:1px solid #29372d}
+    .brand-wordmark{display:block}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.28em;font-weight:650;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#c2cbc3;font-size:13px;font-weight:650}
+    .navlinks a:hover{color:var(--acid)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:10px;background:var(--acid);color:#10150b;font-weight:850;font-size:14px;border:1px solid var(--acid);transition:.2s}
+    .button:hover{background:#d7ff82;transform:translateY(-2px)}
+    .button.ghost{background:transparent;color:var(--text);border-color:#52604f}
+    .button.ghost:hover{border-color:var(--acid);color:var(--acid)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+    .lang-btn{background:transparent;color:var(--acid);border:1px solid #52604f;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:850;letter-spacing:.08em;cursor:pointer}
+    .lang-btn:hover{border-color:var(--acid)}
+    .hero{padding:90px 0 78px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;right:-170px;top:-220px;background:radial-gradient(circle,#baff421c,transparent 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.04fr;gap:58px;align-items:center;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--acid);font-size:11px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--acid)}
+    h1{font-size:clamp(48px,6.5vw,82px);line-height:.99;letter-spacing:-.065em;margin:22px 0}
+    h1 span{color:var(--acid)}
+    .lead{font-size:18px;line-height:1.7;color:#b4beb5;max-width:540px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 25px}
+    .micro{font-size:12px;color:#849087}
+    .hero-visual{min-height:410px;border:1px solid #354139;border-radius:24px;background:linear-gradient(145deg,#18211a,#0e120f 65%);padding:18px;position:relative;box-shadow:0 28px 90px #0009}
+    .visual-top{display:flex;justify-content:space-between;align-items:center;color:#9aa79c;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:2px 4px 15px}
+    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acid);margin-right:7px;box-shadow:0 0 12px var(--acid)}
+    .mock-window{height:330px;border:1px solid #3b473d;border-radius:13px;background:#0a0e0b;overflow:hidden;display:grid;grid-template-rows:38px 1fr}
+    .mock-title{background:#1a211b;border-bottom:1px solid #344035;display:flex;align-items:center;justify-content:space-between;padding:0 13px;font-size:10px;color:#c9d3c8}
+    .mock-title b{color:var(--acid);letter-spacing:.15em}
+    .mock-body{display:grid;grid-template-columns:58px 1fr;min-height:0}
+    .mock-side{border-right:1px solid #263128;padding:12px 8px;display:flex;flex-direction:column;gap:9px}
+    .mock-side i{height:25px;border-radius:6px;background:#202a22;border:1px solid #2c3a2e}
+    .mock-side i:first-child{background:#334326;border-color:#91c33d}
+    .mock-work{padding:13px;display:grid;grid-template-rows:36px 1fr 58px;gap:10px}
+    .mock-controls{display:flex;gap:7px;align-items:center}
+    .mock-controls span{height:21px;width:54px;border-radius:5px;background:#1c261e;border:1px solid #344137}
+    .mock-controls span:first-child{background:#c6ff4d;color:#111;font-size:9px;font-weight:900;text-align:center;padding-top:2px}
+    .tracks{display:grid;gap:7px}
+    .track{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center}
+    .track label{font-size:8px;color:#87948a}
+    .clips{height:34px;border-radius:5px;background:repeating-linear-gradient(90deg,#18251b 0 43px,#243329 43px 45px);position:relative;overflow:hidden}
+    .clip{position:absolute;top:4px;bottom:4px;border-radius:3px;background:linear-gradient(90deg,#83ad32,#c6ff4d);opacity:.9}
+    .clip:nth-child(1){left:2%;width:19%}.clip:nth-child(2){left:25%;width:12%;background:#6f9d89}.clip:nth-child(3){left:42%;width:24%}.clip:nth-child(4){left:70%;width:15%;background:#b7d86c}
+    .wave{border-radius:6px;background:#142019;border:1px solid #293a2d;position:relative;overflow:hidden}
+    .wave:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 5px,#9bdc4a 5px 7px,transparent 7px 11px);clip-path:polygon(0 45%,3% 22%,6% 65%,9% 35%,12% 50%,15% 12%,18% 76%,21% 40%,24% 53%,27% 18%,30% 70%,33% 35%,36% 58%,39% 10%,42% 78%,45% 30%,48% 60%,51% 18%,54% 75%,57% 38%,60% 52%,63% 15%,66% 82%,69% 34%,72% 62%,75% 20%,78% 72%,81% 30%,84% 58%,87% 15%,90% 80%,93% 34%,96% 58%,100% 28%)}
+    .section{padding:88px 0}
+    .section.alt{background:#0d110e;border-top:1px solid #171e19;border-bottom:1px solid #171e19}
+    .section-head{max-width:690px;margin-bottom:38px}
+    .section-head h2{font-size:clamp(34px,4.3vw,52px);line-height:1.06;letter-spacing:-.045em;margin:13px 0}
+    .section-head p{color:var(--muted);font-size:16px}
+    .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .area{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#151b16,#0f130f);min-height:205px}
+    .num{font-size:11px;color:var(--acid);letter-spacing:.18em;font-weight:900}
+    .area h3{font-size:20px;margin:28px 0 8px}
+    .area p{font-size:13px;color:var(--muted);margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{padding:23px;border:1px solid var(--line);border-radius:15px;background:#111612}
+    .feature-icon{width:34px;height:34px;border:1px solid #566c39;color:var(--acid);display:grid;place-items:center;border-radius:9px;font-weight:900}
+    .feature h3{font-size:17px;margin:17px 0 7px}
+    .feature p{color:var(--muted);font-size:13px;margin:0}
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .shot{min-height:290px;border:1px dashed #60734b;border-radius:18px;background:linear-gradient(145deg,#172019,#0c100d);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;color:#9ca99d}
+    .shot strong{color:var(--acid);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+    .shot span{font-size:12px;margin-top:8px}
+    .shot .frame{width:70px;height:48px;border:1px solid #71844e;border-radius:7px;margin-bottom:18px;position:relative}
+    .shot .frame:before,.shot .frame:after{content:"";position:absolute;background:#71844e}
+    .shot .frame:before{height:1px;left:0;right:0;top:12px}.shot .frame:after{width:1px;top:0;bottom:0;left:17px}
+    .proof{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;padding:30px;border:1px solid #394632;background:linear-gradient(120deg,#182117,#101510);border-radius:20px}
+    .proof-number{font-size:clamp(58px,8vw,92px);font-weight:900;line-height:1;color:var(--acid);letter-spacing:-.07em}
+    .proof-label{font-size:12px;color:#aab5a8;letter-spacing:.17em;text-transform:uppercase;font-weight:800}
+    .proof h3{font-size:25px;margin:10px 0}
+    .proof p{color:var(--muted);font-size:14px;margin:0}
+    .proof-note{font-size:11px;color:#89958a;margin-top:12px}
+    .trial{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:38px;border-radius:20px;background:var(--acid);color:#10150b}
+    .trial h2{font-size:clamp(32px,4vw,48px);line-height:1.04;letter-spacing:-.05em;margin:0 0 12px}
+    .trial p{max-width:650px;color:#354322;margin:0}
+    .trial .button{background:#11170d;color:white;border-color:#11170d;white-space:nowrap}
+    .trial .button:hover{background:#28351a}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    details{border:1px solid var(--line);border-radius:13px;padding:17px 19px;background:#111612}
+    summary{cursor:pointer;font-weight:750;font-size:14px}
+    details p{color:var(--muted);font-size:13px;margin:12px 0 0}
+    .contact{display:flex;justify-content:space-between;gap:25px;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+    footer{padding:32px 0;color:#778379;font-size:12px;border-top:1px solid #1b241d}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .placeholder-tag{font-size:10px;color:#a7bd82;border:1px solid #4c6336;border-radius:5px;padding:3px 7px;letter-spacing:.1em}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:35px}.hero-visual{min-height:360px}.areas{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){
+      .wrap{width:min(var(--max),calc(100% - 28px))}.nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#0d110e;padding:20px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.nav>.button{display:none}
+      .hero{padding:64px 0 55px}h1{font-size:53px}.lead{font-size:16px}.hero-visual{padding:10px;min-height:320px}.mock-window{height:270px}.mock-work{padding:8px}.mock-body{grid-template-columns:43px 1fr}.mock-side{padding:8px 5px}.mock-side i{height:21px}
+      .section{padding:65px 0}.areas,.feature-grid,.showcase,.faq{grid-template-columns:1fr}.area{min-height:160px}.area h3{margin-top:17px}.proof{grid-template-columns:1fr;padding:23px}.proof-gallery{grid-template-columns:1fr}.trial{grid-template-columns:1fr;padding:27px}.trial .button{justify-self:start}.contact{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+  <!-- Raev-Logo wird aus assets/raev.png geladen. -->
+  <link rel="icon" type="image/png" href="assets/raev.png">
+  <link rel="apple-touch-icon" href="assets/raev.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Raev Beats Studio Startseite">
+      <img class="brand-mark" src="assets/raev.png" alt="Raev Beats Studio Logo"><span class="brand-wordmark">RAEV<small>BEATS STUDIO</small></span>
+    </a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#studio">Studio</a><a href="#features">Funktionen</a><a href="#screenshots">Einblicke</a><a href="#testing">Qualität</a><a href="#trial">Testversion</a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+    <a class="button" href="#trial">Jetzt testen <span>↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span data-i18n="Musikproduktion. Neu gedacht." data-en="Music production. Reimagined.">Musikproduktion. Neu gedacht.</span></div>
+        <h1><span data-i18n-html="Dein Studio.<br><span>Dein Beat.</span>" data-en-html="Your studio.<br><span>Your beat.</span>">Dein Studio.<br><span>Dein Beat.</span></span></h1>
+        <p class="lead"><span data-i18n="Von der ersten Drum-Sequenz bis zum fertigen Song: Raev Beats Studio verbindet Beat-Programmierung, Arrangement, Instrumente, Recording und Mixing in einer eigenständigen Musikproduktionsumgebung." data-en="From the first drum sequence to the finished song: Raev Beats Studio brings beat programming, arranging, instruments, recording and mixing together in one independent music production environment.">Von der ersten Drum-Sequenz bis zum fertigen Song: Raev Beats Studio verbindet Beat-Programmierung, Arrangement, Instrumente, Recording und Mixing in einer eigenständigen Musikproduktionsumgebung.</span></p>
+        <div class="hero-actions">
+          <!-- TODO: Hier den Google-Drive-Link zur Trial-Version einsetzen. -->
+          <a class="button" href="#trial"><span data-i18n-html="60-Minuten-Testversion <span>↓</span>" data-en-html="60-minute trial <span>↓</span>">60-Minuten-Testversion <span>↓</span></span></a>
+          <a class="button ghost" href="#screenshots"><span data-i18n="Studio entdecken" data-en="Explore the studio">Studio entdecken</span></a>
+        </div>
+        <div class="micro"><span data-i18n="Windows · Trial-Version 0.129 · Für Einsteiger:innen und erfahrene Producer" data-en="Windows · Trial version 0.129 · For beginners and experienced producers">Windows · Trial-Version 0.129 · Für Einsteiger:innen und erfahrene Producer</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Original-Screenshot der Tracks-Ansicht von Raev Beats Studio">
+        <div class="visual-top"><span><i class="live-dot"></i>RAEV BEATS STUDIO</span><span>TRACKS WORKSPACE</span></div>
+        <img class="hero-shot" src="assets/tracks.png" alt="Raev Beats Studio – Tracks-Ansicht" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="studio">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span data-i18n="Ein Studio. Vier Arbeitsbereiche." data-en="One studio. Four workspaces.">Ein Studio. Vier Arbeitsbereiche.</span></div>
+        <h2><span data-i18n-html="Bauen. Ordnen.<br>Mischen. Ausgeben." data-en-html="Create. Arrange.<br>Mix. Export.">Bauen. Ordnen.<br>Mischen. Ausgeben.</span></h2>
+        <p><span data-i18n="Der typische Workflow führt von der Beat-Programmierung über das Song-Arrangement bis zum Mix und zur fertigen Audiodatei." data-en="Move from beat programming to song arrangement, mixing and your finished audio file.">Der typische Workflow führt von der Beat-Programmierung über das Song-Arrangement bis zum Mix und zur fertigen Audiodatei.</span></p>
+      </div>
+      <div class="areas">
+        <article class="area"><div class="num">01 / TRACKS</div><h3><span data-i18n="Dein Arrangement" data-en="Your arrangement">Dein Arrangement</span></h3><p><span data-i18n="Tracks, Clips, Drum-Sets, Instrumente und Sample-Browser – hier entsteht dein Beat." data-en="Tracks, clips, drum kits, instruments and the sample browser – where your beat takes shape.">Tracks, Clips, Drum-Sets, Instrumente und Sample-Browser – hier entsteht dein Beat.</span></p></article>
+        <article class="area"><div class="num">02 / SONG</div><h3><span data-i18n="Dein Ablauf" data-en="Your song flow">Dein Ablauf</span></h3><p><span data-i18n="Sequenzen zu Intro, Hauptteil, Break und Outro verbinden. Fills und Wiederholungen bringen Bewegung in den Song." data-en="Connect sequences into intros, main sections, breaks and outros. Fills and repeats bring movement to your song.">Sequenzen zu Intro, Hauptteil, Break und Outro verbinden. Fills und Wiederholungen bringen Bewegung in den Song.</span></p></article>
+        <article class="area"><div class="num">03 / MIXER</div><h3><span data-i18n="Dein Klang" data-en="Your sound">Dein Klang</span></h3><p><span data-i18n="Lautstärke, Panorama, Mute/Solo und Sends kontrollieren und den Main-Kanal gemeinsam bearbeiten." data-en="Control volume, pan, mute/solo and sends, then shape the master channel.">Lautstärke, Panorama, Mute/Solo und Sends kontrollieren und den Main-Kanal gemeinsam bearbeiten.</span></p></article>
+        <article class="area"><div class="num">04 / REC</div><h3><span data-i18n="Deine Aufnahme" data-en="Your recording">Deine Aufnahme</span></h3><p><span data-i18n="Stimme oder Audio aufnehmen, bearbeiten und mit optionalen Vocal-FX weiterverwenden." data-en="Record voice or audio, edit it and continue working with optional vocal effects.">Stimme oder Audio aufnehmen, bearbeiten und mit optionalen Vocal-FX weiterverwenden.</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span data-i18n="Alles im kreativen Workflow" data-en="Everything in your creative workflow">Alles im kreativen Workflow</span></div>
+        <h2><span data-i18n="Werkzeuge für deine Ideen." data-en="Tools for your ideas.">Werkzeuge für deine Ideen.</span></h2>
+        <p><span data-i18n="Raev bringt die zentralen Schritte der Musikproduktion in einer zusammenhängenden Arbeitsumgebung zusammen." data-en="Raev brings the essential steps of music production together in one connected workspace.">Raev bringt die zentralen Schritte der Musikproduktion in einer zusammenhängenden Arbeitsumgebung zusammen.</span></p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">▦</div><h3>Drum-Pads & Sequenzen</h3><p>Sounds auf Pads organisieren, Patterns programmieren und Sequenzen für deinen Song aufbauen.</p></article>
+        <article class="feature"><div class="feature-icon">♫</div><h3>Instrumente & Synths</h3><p>Integrierte Synth-Sounds von Bass und Leads bis zu Pads, Keys und Sampler nutzen.</p></article>
+        <article class="feature"><div class="feature-icon">V3</div><h3>VST3-Unterstützung</h3><p>VST3-Instrumente und – je nach Track – VST3-Effekte einbinden. Plugins müssen separat installiert sein.</p></article>
+        <article class="feature"><div class="feature-icon">⌁</div><h3>Automation & Effekte</h3><p>Sounds formen und den Mix mit Drive, Filter, EQ, Delay, Hall und Ducking gestalten.</p></article>
+        <article class="feature"><div class="feature-icon">●</div><h3>Recording & Vocal-FX</h3><p>Trocken aufnehmen, die Vorschau mit Vocal-FX bearbeiten und das Ergebnis als neue WAV-Datei speichern.</p></article>
+        <article class="feature"><div class="feature-icon">⇧</div><h3>Export & Projektpakete</h3><p>Audio als WAV oder MP3 ausgeben und Projekte inklusive verwendeter Samples als Paket weitergeben.</p></article>
+        <article class="feature"><div class="feature-icon">M</div><h3>MIDI</h3><p>MIDI-Eingabegeräte einrichten und MIDI-Noten bzw. Projekte in den unterstützten Workflows verwenden.</p></article>
+        <article class="feature"><div class="feature-icon">▤</div><h3>Expansion-Bibliothek</h3><p>Eigene Expansion-Pakete als .raevexp oder gültige ZIP-Datei verwalten.</p></article>
+        <article class="feature"><div class="feature-icon">◐</div><h3>Dein Look</h3><p>Zwischen den Designs Acid, Laser und Inferno wechseln und die Oberfläche anpassen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="screenshots">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span data-i18n="Ein Blick in Raev" data-en="Inside Raev">Ein Blick in Raev</span></div>
+        <h2><span data-i18n="Dein Sound. Deine Oberfläche." data-en="Your sound. Your workspace.">Dein Sound. Deine Oberfläche.</span></h2>
+        <p><span data-i18n="Hier zeigen echte Screenshots, wie Raev Beats Studio in der Praxis aussieht." data-en="See Raev Beats Studio in action.">Hier zeigen echte Screenshots, wie Raev Beats Studio in der Praxis aussieht.</span></p>
+      </div>
+      <div class="showcase">
+        <article class="shot"><img src="assets/tracks.png" alt="Tracks-Ansicht von Raev Beats Studio" loading="lazy"><strong>01 · Tracks</strong><span>Beat-Programmierung, Tracks und Patterns.</span></article>
+        <article class="shot"><img src="assets/song.png" alt="Song-Ansicht von Raev Beats Studio" loading="lazy"><strong>02 · Song</strong><span>Sequenzen und Song-Arrangement.</span></article>
+        <article class="shot"><img src="assets/mixer.png" alt="Mixer-Ansicht von Raev Beats Studio" loading="lazy"><strong>03 · Mixer</strong><span>Kanäle, Pegel und Klangbearbeitung.</span></article>
+        <article class="shot"><img src="assets/rec.png" alt="Recording-Ansicht von Raev Beats Studio" loading="lazy"><strong>04 · REC</strong><span>Audioaufnahme und Vocal-Workflow.</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span data-i18n="Entwicklung mit System" data-en="Built with a testing process">Entwicklung mit System</span></div>
+        <h2><span data-i18n="Getestet. Überprüft. Bereit für Feedback." data-en="Tested. Reviewed. Ready for feedback.">Getestet. Überprüft. Bereit für Feedback.</span></h2>
+        <p><span data-i18n="Raev wird nicht nur anhand einzelner Eindrücke beurteilt: Zum Entwicklungsprozess gehören umfangreiche automatisierte Tests und zusätzliche Prüfungen der bereitgestellten Testversion." data-en="Raev is supported by extensive automated tests and additional checks of the distributed trial build – not just informal impressions.">Raev wird nicht nur anhand einzelner Eindrücke beurteilt: Zum Entwicklungsprozess gehören umfangreiche automatisierte Tests und zusätzliche Prüfungen der bereitgestellten Testversion.</span></p>
+      </div>
+      <div class="proof">
+        <div><div class="proof-number">1.189</div><div class="proof-label">Tests ausgeführt</div></div>
+        <div><h3><span data-i18n="Ein dokumentierter Testlauf" data-en="A documented test run">Ein dokumentierter Testlauf</span></h3><p><span data-i18n="Der gezeigte Lauf wurde in 40,182 Sekunden abgeschlossen. Ergebnis: OK, ein Test übersprungen. Zusätzlich liegen für die bereitgestellte Trial-Version ein SHA-256-Prüfwert und ein Antivirus-Scan vor." data-en="The shown run completed in 40.182 seconds. Result: OK, one test skipped. The distributed trial also comes with a SHA-256 checksum and an antivirus scan.">Der gezeigte Lauf wurde in 40,182 Sekunden abgeschlossen. Ergebnis: OK, ein Test übersprungen. Zusätzlich liegen für die bereitgestellte Trial-Version ein SHA-256-Prüfwert und ein Antivirus-Scan vor.</span></p><div class="proof-note"><span data-i18n="Hinweis: Die Testzahl beschreibt den konkreten automatisierten Testlauf und ist keine Garantie für Fehlerfreiheit auf jedem System." data-en="Note: This number describes this specific automated test run and is not a guarantee of flawless operation on every system.">Hinweis: Die Testzahl beschreibt den konkreten automatisierten Testlauf und ist keine Garantie für Fehlerfreiheit auf jedem System.</span></div></div>
+      </div>
+      <div class="proof-gallery">
+        <article class="proof-card"><h3>Automatisierter Testlauf</h3><img src="assets/test.png" alt="Screenshot des automatisierten Testprotokolls" loading="lazy"></article>
+        <article class="proof-card"><h3>Antivirus-Prüfung</h3><img src="assets/virus.png" alt="Antivirus-Prüfbericht der Trial-Datei" loading="lazy"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="trial">
+    <div class="wrap">
+      <div class="trial">
+        <div><div class="eyebrow" style="color:#31451b">Raev Beats Studio · Trial 0.129</div><h2><span data-i18n-html="Finde heraus,<br>was in deinen Beats steckt." data-en-html="Find out<br>what's inside your beats.">Finde heraus,<br>was in deinen Beats steckt.</span></h2><p><span data-i18n="Teste Raev Beats Studio in Ruhe. Die Trial-Version ist auf 60 Minuten begrenzt. Nach Ablauf der Testzeit sind Speichern und Export deaktiviert." data-en="Take your time exploring Raev Beats Studio. The trial is limited to 60 minutes. Saving and exporting are disabled after the trial period ends.">Teste Raev Beats Studio in Ruhe. Die Trial-Version ist auf 60 Minuten begrenzt. Nach Ablauf der Testzeit sind Speichern und Export deaktiviert.</span></p></div>
+        <!-- Öffnet den freigegebenen Google-Drive-Ordner mit Trial und Begleitdateien. -->
+        <a class="button" href="https://drive.google.com/drive/folders/1L8SEPrk8kHtQp8iO1oyFZydQggrOLgBo?usp=drive_link" target="_blank" rel="noopener" title="Raev Beats Studio Trial 0.129 auf Google Drive öffnen"><span data-i18n-html="Trial auf Google Drive öffnen <span>↗</span>" data-en-html="Get the trial <span>↗</span>">Trial auf Google Drive öffnen <span>↗</span></span></a>
+      </div>
+      <p class="micro" style="margin:14px 4px 0;color:#89958a">Das passende Handbuch, die SHA-256-Prüfsumme und die Prüfberichte liegen gemeinsam mit der Trial-Version im Google-Drive-Ordner.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow"><span data-i18n="Gut zu wissen" data-en="Good to know">Gut zu wissen</span></div><h2><span data-i18n="Häufige Fragen." data-en="Frequently asked questions.">Häufige Fragen.</span></h2></div>
+      <div class="faq">
+        <details><summary>Welche Plugin-Formate werden unterstützt?</summary><p>Raev unterstützt VST3. VST2 wird nicht unterstützt. Die jeweiligen Plugins müssen auf dem Zielcomputer separat installiert sein.</p></details>
+        <details><summary>Kann ich Projekte weitergeben?</summary><p>Ja. Das Projektpaket bündelt das Projekt, verwendete Samples und gespeicherte VST-Zustände. VST3-Dateien selbst werden nicht mitgeliefert.</p></details>
+        <details><summary>Was passiert nach 60 Minuten Trial?</summary><p>Nach Ablauf der Testzeit sind Speichern und Export deaktiviert.</p></details>
+        <details><summary>Welche Audioformate kann ich exportieren?</summary><p>Das Handbuch nennt WAV- und MP3-Export. Zusätzlich gibt es einen separaten MIDI-Export.</p></details>
+        <details><summary>Kann ich eigene Expansion-Pakete nutzen?</summary><p>Ja. Raev verwaltet Expansion-Pakete als Daten, unter anderem im .raevexp-Format oder als gültige ZIP-Datei.</p></details>
+        <details><summary>Wo finde ich das Handbuch?</summary><p>Das zur Trial-Version 0.129 passende Benutzerhandbuch wird zusammen mit dem Testpaket bereitgestellt. Hier kann später zusätzlich ein direkter Link ergänzt werden.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap contact">
+      <div><div class="eyebrow">Kontakt & Austausch</div><h2 style="font-size:30px;letter-spacing:-.04em;margin:10px 0 4px"><span data-i18n="Lass uns über Musik sprechen." data-en="Let's talk music.">Lass uns über Musik sprechen.</span></h2><p class="micro"><span data-i18n="Fragen, Feedback oder Interesse an einem Testzugang? Melde dich direkt." data-en="Questions, feedback or interested in trying Raev? Get in touch.">Fragen, Feedback oder Interesse an einem Testzugang? Melde dich direkt.</span></p></div>
+      
+      <a class="button ghost" href="mailto:raevbeatstudio@gmail.com"><span data-i18n="Kontakt aufnehmen ↗" data-en="Contact us ↗">Kontakt aufnehmen ↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row"><span>© <span id="year"></span> Raev Beats Studio. <span data-i18n="Alle Rechte vorbehalten." data-en="All rights reserved.">Alle Rechte vorbehalten.</span></span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navlinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.textContent = '☰';
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Deutsch ist Standardsprache. EN schaltet die markierten Texte auf Englisch um.
+  const langBtn = document.getElementById('langBtn');
+  let currentLang = 'de';
+  function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = lang === 'en' ? el.dataset.en : el.dataset.i18n;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      el.innerHTML = lang === 'en' ? el.dataset.enHtml : el.dataset.i18nHtml;
+    });
+    document.querySelectorAll('[data-de][data-en]').forEach(el => {
+      el.textContent = lang === 'en' ? el.dataset.en : el.dataset.de;
+    });
+    langBtn.textContent = lang === 'de' ? 'EN' : 'DE';
+    langBtn.setAttribute('aria-label', lang === 'de' ? 'Switch to English' : 'Zu Deutsch wechseln');
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', () => setLanguage(currentLang === 'de' ? 'en' : 'de'));
+    setLanguage('de');
+  }
+</script>
+</body>
+</html>
